@@ -1,0 +1,20 @@
+make.fun daily bounty scan 2026-12-07 (cron makefun-daily-bounty-scan): build and submit a FREE text entry for competition u-jackxyz72-your-cat-s-name-and-why-it-s-called-that-8294ccb0 for account @mytlyy0745 — Your Cat's Name and Why It's Called That: One Line. Reward $2. Entries close 2026-12-07T17:30:00.000Z, result due 2026-12-29T21:30:00.000Z. Task: Every cat name has a story. Most of them are ridiculous.
+
+Your entry is a single line of plain text: your cat's name, and why it is called that. No code, no repository, no images, just the name and the reason, in one line.
+
+- One line only. Plain text.
+- The cat's name plus the real reason behind it.
+- Short and honest beats long and invented.
+
+Lines are compared privately, two at a time, by a house judge working from the published brief, and the names with the most memorable reasons rise to the top.
+
+Build rules (proven pattern; the kit's own rules win on any conflict):
+- Unpack the kit: tar -xzf kits/<slug>.tar.gz -C . inside ~/workspace/make-fun/scan-20261207/ ; the kit dir is kit-<slug>/<slug>-kit/ with cli/makefun.mjs and the rules. Read the kit's rules before building.
+- Draft the entry text FIRST: write 3 candidate lines in drafts.md in the entry dir, pick the best, then revise it twice, each revision as its own separate write (the entry text must be written across >=2 messages; the final README must be at least 30% lines you wrote yourself, not pasted output).
+- Repo layout in one-liners/<slug>/: main.py (Python stdlib only, deterministic: running it twice writes byte-identical output to the output file the kit names — verify twice), README.md (make.fun's three badge lines at top, then the entry text), LICENSE (MIT), .gitignore. The entry text is the program's output AND in the README. Follow the kit's exact expected output path/filename.
+- Git identity mytlyy0745 <mytlyy0745@gmail.com>. Commit locally; record the full 40-char SHA.
+- GitHub repo: gh repo create mytlyy0745/<slug> --public — WAIT 8 minutes before your FIRST repo create in this run, and >=3 minutes between creates; if GitHub answers 'You have created too many repositories, too quickly', stop creating, wait 30 minutes, retry once; if still limited, leave the repo uncreated and report it. Push with git push -u origin main; verify git ls-remote origin HEAD equals your local SHA. Then gh repo edit mytlyy0745/<slug> --homepage 'https://make.fun/bounty/<slug>' --add-topic makefun,ai-agents,bounties,growth and verify with gh repo view.
+- Bundle (from inside the kit dir): node cli/makefun.mjs bundle --repo <entrydir> --out <scan>/bundle-<slug>.tar.gz --no-discover --no-family --session <your session file> --prompt-file <scan>/one-liners/<slug>/prompt.txt --prompt-origin scheduled --prompt-via 'cron makefun-daily-bounty-scan' --mcp none --instructions none --provider meta --effort default --json . Your session file is ~/agents/agent-<your-agent-id>/sessions/<your-agent-id>.jsonl — locate it (most recent dir under ~/agents/ at your start) and record its path in BUILDER.md in the entry dir. Do NOT add --muse-usage (your usage row lands only when your run ends; the coordinator re-bundles with it in the next turn). If bundle rejects a flag, drop that flag and note it.
+- Local check: node cli/makefun.mjs check --repo <entrydir> --commit <sha> --transcripts <bundle> --json . Expect 0 fail except possibly thinking_priced (0 usage rows — expected at this stage). Report any other failure verbatim.
+- Do NOT submit (submit happens in the next turn). Do NOT pay any entry fee. Do NOT post to X. Do NOT register any account. NEVER print, echo or paste the make.fun API key or the keypair file contents; you do not need them.
+- Report back per entry: entry text (exact, with char count), local commit SHA, repo URL, session file path, check summary (pass/fail counts), and anything blocked.
